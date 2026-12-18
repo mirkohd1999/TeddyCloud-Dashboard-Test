@@ -86,7 +86,7 @@
         .stat-icon{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:13px;background:color-mix(in srgb,var(--accent) 12%,var(--surface));color:var(--accent)}
         .stat-icon ha-icon{--mdc-icon-size:24px}.stat-card[data-tone=good] .stat-icon{color:var(--success-color,#329568);background:color-mix(in srgb,var(--success-color,#329568) 14%,var(--surface))}.stat-card[data-tone=muted] .stat-icon{color:var(--muted);background:var(--soft)}
         .stat-text{min-width:0;display:grid;gap:5px}.stat-label{font-size:12px;color:var(--muted);overflow-wrap:anywhere}.stat-value{font-size:17px;line-height:1.25;font-weight:680;overflow-wrap:anywhere}
-        .settings-flow{display:grid;gap:22px;max-width:820px;width:100%;margin-inline:auto}.settings-flow>h2{margin-bottom:0}.settings-flow .section-card{padding:0 0 18px;border-bottom:1px solid var(--line)}.settings-flow .section-card:last-child{border:0}.settings-flow .section-card h3{font-size:18px;color:var(--ink);margin:0 0 7px}.settings-flow .section-card h3 ha-icon{--mdc-icon-size:24px}
+        .settings-flow{display:grid;gap:22px;max-width:820px;width:100%;margin-inline:auto}.settings-flow .section-card{padding:0 0 18px;border-bottom:1px solid var(--line)}.settings-flow .section-card:last-child{border:0}.settings-flow .section-card h3{font-size:18px;color:var(--ink);margin:0 0 7px}.settings-flow .section-card h3 ha-icon{--mdc-icon-size:24px}
         @container(max-width:680px){.player-hero{grid-template-columns:1fr;padding:18px;gap:10px}.player-art{height:clamp(220px,70cqw,330px)}.player-info{gap:9px}.status-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.stat-card{padding:12px;gap:9px;min-height:84px}.stat-icon{width:34px;height:34px;border-radius:10px}.stat-icon ha-icon{--mdc-icon-size:20px}.stat-value{font-size:15px}.stat-label{font-size:11px}}
         @container(max-width:350px){.stat-card{flex-direction:column;align-items:flex-start;gap:6px;padding:10px}.player-title{font-size:25px}}
         @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -281,7 +281,7 @@
           const state=boxes.find(([id])=>id===this.selected)?.[1];const cfg={entity:this.selected,name:this.name(this.selected,state),composition:true};
           if(this.tab==='player')this.playerView(main,this.selected,state);
           if(this.tab==='settings'&&this.isAdmin){
-            const flow=document.createElement('div');flow.className='settings-flow';main.append(flow);const title=document.createElement('h2');title.textContent=this.t('Einstellungen','Settings');flow.append(title);
+            const flow=document.createElement('div');flow.className='settings-flow';main.append(flow);
             const controls=this.section(flow,this.t('Toniebox','Toniebox'),'mdi:tune-variant');
             const light=this.section(flow,this.t('Raumlicht','Room lights'),'mdi:lightbulb-outline');
             this.flattenSettings(this.make(PLAYER,{...cfg,mode:'settings'},controls));
