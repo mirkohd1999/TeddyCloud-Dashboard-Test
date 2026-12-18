@@ -168,18 +168,10 @@
       const volume=online&&raw!==null&&raw!==undefined&&String(raw).trim()!==''&&Number.isInteger(Number(raw))&&Number(raw)>=0&&Number(raw)<=16?Math.round(Number(raw)*100/16)+' %':unknown;
       const charger=String(a.charger??'').trim().toUpperCase();
       const chargerValue=!online?unknown:['ON','TRUE','1'].includes(charger)?this.t('Auf Ladestation','On charger'):['OFF','FALSE','0'].includes(charger)?this.t('Nicht auf Ladestation','Off charger'):unknown;
-      const ear=suffix=>{
-        const name=this.name(id,state)+' '+suffix;
-        const entry=Object.entries(this._hass?.states||{}).find(([key,item])=>key.startsWith('sensor.')&&item.attributes?.friendly_name===name)?.[1];
-        return !online||!entry||['unknown','unavailable'].includes(entry.state)?unknown:entry.state==='pressed'?this.t('Gedrückt','Pressed'):this.t('Nicht gedrückt','Not pressed');
-      };
       return [
         ['connection','mdi:wifi',this.t('Verbindung','Connection'),online?this.t('Online','Online'):this.t('Offline','Offline'),online?'good':'muted'],
-        ['playback','mdi:play-circle-outline',this.t('Wiedergabe','Playback'),!online?unknown:state.state==='playing'?this.t('Spielt','Playing'):this.t('Keine Wiedergabe gemeldet','No playback reported'),online&&state.state==='playing'?'good':'muted'],
         ['volume','mdi:volume-high',this.t('Lautstärke','Volume'),volume,volume===unknown?'muted':'normal'],
         ['charger','mdi:power-plug-outline',this.t('Ladestation','Charging station'),chargerValue,chargerValue===unknown?'muted':'normal'],
-        ['large-ear','mdi:gesture-tap',this.t('Großes Ohr','Large ear'),ear('Großes Ohr (lauter)'),'normal'],
-        ['small-ear','mdi:gesture-tap',this.t('Kleines Ohr','Small ear'),ear('Kleines Ohr (leiser)'),'normal']
       ];
     }
     playerView(parent,id,state){
