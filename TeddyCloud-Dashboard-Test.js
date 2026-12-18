@@ -42,7 +42,7 @@
         .shell{max-width:1160px;margin:0 auto;padding:clamp(14px,2.1cqw,30px);min-width:0}
         header{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:18px;padding:24px clamp(18px,3cqw,36px);border:1px solid var(--line);border-radius:24px;background:radial-gradient(ellipse at 92% 10%,color-mix(in srgb,var(--accent) 17%,transparent),transparent 62%),var(--surface);position:relative}
         .brand{display:flex;align-items:center;gap:16px;min-width:0}.brand-icon{width:58px;height:58px;flex:none;display:grid;place-items:center;border-radius:20px;background:color-mix(in srgb,var(--accent) 15%,var(--surface));color:var(--accent)}.brand-icon ha-icon{--mdc-icon-size:33px}
-        h1{font-size:clamp(24px,3cqw,32px);line-height:1.13;margin:0;font-weight:750;letter-spacing:-.7px}.test-label{display:inline-block;font-size:10px;font-weight:750;letter-spacing:.8px;color:var(--muted);margin-left:7px;vertical-align:middle}.subtitle{font-size:13px;color:var(--muted);margin-top:5px}
+        h1{font-size:clamp(24px,3cqw,32px);line-height:1.13;margin:0;font-weight:750;letter-spacing:-.7px}.test-label{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.2px;color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent);border-radius:8px;padding:4px 8px;margin-left:7px;vertical-align:middle}
         .select-wrap{display:grid;gap:5px;font-size:12px;color:var(--muted);font-weight:550;min-width:min(200px,100%);max-width:100%}select,button{font:inherit;color:inherit}select{width:100%;min-height:44px;border:1px solid var(--line);border-radius:12px;padding:8px 12px;background:var(--surface);color:var(--ink)}
         nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;background:var(--surface);padding:6px;border:1px solid var(--line);border-radius:17px;margin-bottom:27px}
         nav button{border:0;background:transparent;border-radius:11px;display:flex;align-items:center;justify-content:center;gap:9px;padding:12px 7px;min-height:50px;cursor:pointer;font-size:14px;font-weight:600;white-space:nowrap;color:var(--muted);transition:background .16s,color .16s}nav button ha-icon{--mdc-icon-size:22px;flex:none}nav button[aria-current=page]{background:color-mix(in srgb,var(--accent) 15%,var(--surface));color:var(--ink);box-shadow:none}nav button[aria-current=page] ha-icon{color:var(--accent)}nav button:hover:not([aria-current=page]){background:var(--soft);color:var(--ink)}
@@ -86,11 +86,11 @@
         .stat-icon{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:13px;background:color-mix(in srgb,var(--accent) 12%,var(--surface));color:var(--accent)}
         .stat-icon ha-icon{--mdc-icon-size:24px}.stat-card[data-tone=good] .stat-icon{color:var(--success-color,#329568);background:color-mix(in srgb,var(--success-color,#329568) 14%,var(--surface))}.stat-card[data-tone=muted] .stat-icon{color:var(--muted);background:var(--soft)}
         .stat-text{min-width:0;display:grid;gap:5px}.stat-label{font-size:12px;color:var(--muted);overflow-wrap:anywhere}.stat-value{font-size:17px;line-height:1.25;font-weight:680;overflow-wrap:anywhere}
-        .settings-flow{display:grid;gap:22px;max-width:820px}.settings-flow .section-card{padding:0 0 18px;border-bottom:1px solid var(--line)}.settings-flow .section-card:last-child{border:0}.settings-flow .section-card h3{font-size:18px;color:var(--ink);margin:0 0 7px}.settings-flow .section-card h3 ha-icon{--mdc-icon-size:24px}
+        .settings-flow{display:grid;gap:22px;max-width:820px;width:100%;margin-inline:auto}.settings-flow>h2{margin-bottom:0}.settings-flow .section-card{padding:0 0 18px;border-bottom:1px solid var(--line)}.settings-flow .section-card:last-child{border:0}.settings-flow .section-card h3{font-size:18px;color:var(--ink);margin:0 0 7px}.settings-flow .section-card h3 ha-icon{--mdc-icon-size:24px}
         @container(max-width:680px){.player-hero{grid-template-columns:1fr;padding:18px;gap:10px}.player-art{height:clamp(220px,70cqw,330px)}.player-info{gap:9px}.status-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.stat-card{padding:12px;gap:9px;min-height:84px}.stat-icon{width:34px;height:34px;border-radius:10px}.stat-icon ha-icon{--mdc-icon-size:20px}.stat-value{font-size:15px}.stat-label{font-size:11px}}
         @container(max-width:350px){.stat-card{flex-direction:column;align-items:flex-start;gap:6px;padding:10px}.player-title{font-size:25px}.player-name .status{margin-left:0}}
         @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-      </style><section class="shell"><header><div class="brand"><div class="brand-icon" aria-hidden="true"><ha-icon icon="mdi:teddy-bear"></ha-icon></div><div><h1>TeddyCloud <span class="test-label">TEST</span></h1><div class="subtitle"></div></div></div><label class="select-wrap"><span></span><select id="box"></select></label></header><nav aria-label="Dashboard"></nav><main></main></section>`;
+      </style><section class="shell"><header><div class="brand"><div class="brand-icon" aria-hidden="true"><ha-icon icon="mdi:teddy-bear"></ha-icon></div><div><h1>TeddyCloud <span class="test-label">Beta</span></h1></div></div><label class="select-wrap"><span></span><select id="box"></select></label></header><nav aria-label="Dashboard"></nav><main></main></section>`;
       this.shadowRoot.querySelector('nav').addEventListener('click', e => {
         const btn = e.target.closest('button[data-tab]'); if(btn){this.tab=btn.dataset.tab;this.update();}
       });
@@ -226,15 +226,20 @@
         const tile=this.shadowRoot.querySelector('[data-stat="'+key+'"]');if(tile){tile.dataset.tone=tone;tile.querySelector('.stat-value').textContent=value;}
       }
     }
-    flattenSettings(card){
-      // Adapt only cards within the test dashboard. Adopted styles survive
-      // the original card re-render, without changing its controls or source.
+    localCardStyle(card,css){
+      // Limited to child cards of this test dashboard; persists through
+      // their own re-renders without changing the production resource.
       if(!card?.shadowRoot||typeof CSSStyleSheet==='undefined')return;
       try{
-        const sheet=new CSSStyleSheet();
-        sheet.replaceSync('ha-card{padding:0!important;border:0!important;box-shadow:none!important;background:transparent!important;border-radius:0!important}.panel,.setting,.light-status,.light-color{background:transparent!important;border-radius:0!important;box-shadow:none!important}.panel{padding:0!important;border:0!important}.panel-title,.box-name{display:none!important}.light-status,.light-color{padding:8px 0!important}.setting+.setting{border-top:1px solid var(--divider-color,#8883)!important;padding-top:12px!important}');
+        const sheet=new CSSStyleSheet();sheet.replaceSync(css);
         card.shadowRoot.adoptedStyleSheets=[...card.shadowRoot.adoptedStyleSheets,sheet];
-      }catch(_){/* Older browsers retain the original card styling. */}
+      }catch(_){/* Older browsers retain original card styling. */}
+    }
+    flattenSettings(card){
+      this.localCardStyle(card,'ha-card{padding:0!important;border:0!important;box-shadow:none!important;background:transparent!important;border-radius:0!important}.panel,.setting,.light-status,.light-color{background:transparent!important;border-radius:0!important;box-shadow:none!important}.panel{padding:0!important;border:0!important}.panel-title,.box-name{display:none!important}.light-status,.light-color{padding:8px 0!important}.setting+.setting{border-top:1px solid var(--divider-color,#8883)!important;padding-top:12px!important}');
+    }
+    shrinkUnknownCover(card){
+      this.localCardStyle(card,'.tonie>img.cover[src="/teddycloud-homeassistant/unknown-tonie.png"]{box-sizing:border-box!important;padding:27.5%!important;object-fit:contain!important;object-position:center!important}');
     }
     section(parent,label,icon){
       const section=document.createElement('section');section.className='section-card';
@@ -250,15 +255,13 @@
       if(!boxes.some(([id])=>id===this.selected))this.selected=boxes[0]?.[0]||'';
       const nav=q('nav');const navKey=this.german+'|'+this.tab;
       if(this.navKey!==navKey){nav.innerHTML=tabs.map(([id,de,en,icon])=>`<button data-tab="${id}" ${this.tab===id?'aria-current="page"':''}>${mdi(icon)}<span>${this.t(de,en)}</span></button>`).join('');this.navKey=navKey;}
-      q('.subtitle').textContent=this.t('Toniebox-Dashboard','Toniebox dashboard');
       q('.select-wrap span').textContent=this.t('Toniebox auswählen','Select Toniebox');q('.select-wrap').hidden=['overview','library'].includes(this.tab);const sel=q('select');sel.disabled=!boxes.length;
       const opts=boxes.map(([id,s])=>`<option value="${esc(id)}">${esc(this.name(id,s))}</option>`).join('')||'<option>—</option>';
       if(sel.innerHTML!==opts)sel.innerHTML=opts;sel.value=this.selected;
       const signature=JSON.stringify([this.tab,this.tab==='overview'||this.tab==='library'?'':this.selected,this.german,(this.tab==='library'?[]:boxes.map(([id,s])=>[id,this.name(id,s),color(s.attributes),boxModel(s.attributes)])),this.config]);
       if(this.signature!==signature){
         this.signature=signature;main.replaceChildren();
-        const title=document.createElement('h2');const current=tabs.find(([id])=>id===this.tab);title.textContent=this.t(current[1],current[2]);main.append(title);
-        if(this.tab==='library'){this.make(LIBRARY,{},main);}
+        if(this.tab==='library'){this.shrinkUnknownCover(this.make(LIBRARY,{},main));}
         else if(!boxes.length){const empty=document.createElement('div');empty.className='empty';empty.textContent=this.t('Keine TeddyCloud-Toniebox erkannt. Wähle die Entitäten in der Kartenkonfiguration aus oder prüfe die Integration.','No TeddyCloud Toniebox detected. Configure entities or check the integration.');main.append(empty);}
         else if(this.tab==='overview'){
           const metrics=document.createElement('div');metrics.className='summary';
@@ -274,7 +277,7 @@
           const state=boxes.find(([id])=>id===this.selected)?.[1];const cfg={entity:this.selected,name:this.name(this.selected,state),composition:true};
           if(this.tab==='player')this.playerView(main,this.selected,state);
           if(this.tab==='settings'){
-            const flow=document.createElement('div');flow.className='settings-flow';main.append(flow);
+            const flow=document.createElement('div');flow.className='settings-flow';main.append(flow);const title=document.createElement('h2');title.textContent=this.t('Einstellungen','Settings');flow.append(title);
             const controls=this.section(flow,this.t('Toniebox','Toniebox'),'mdi:tune-variant');
             const light=this.section(flow,this.t('Raumlicht','Room lights'),'mdi:lightbulb-outline');
             this.flattenSettings(this.make(PLAYER,{...cfg,mode:'settings'},controls));
