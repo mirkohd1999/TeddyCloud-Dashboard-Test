@@ -44,7 +44,7 @@
         .brand{display:flex;align-items:center;gap:16px;min-width:0}.brand-icon{width:58px;height:58px;flex:none;display:grid;place-items:center;border-radius:20px;background:color-mix(in srgb,var(--accent) 15%,var(--surface));color:var(--accent)}.brand-icon ha-icon{--mdc-icon-size:33px}
         h1{font-size:clamp(24px,3cqw,32px);line-height:1.13;margin:0;font-weight:750;letter-spacing:-.7px}.test-label{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.2px;color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent);border-radius:8px;padding:4px 8px;margin-left:7px;vertical-align:middle}
         .select-wrap{display:grid;gap:5px;font-size:12px;color:var(--muted);font-weight:550;min-width:min(200px,100%);max-width:100%}select,button{font:inherit;color:inherit}select{width:100%;min-height:44px;border:1px solid var(--line);border-radius:12px;padding:8px 12px;background:var(--surface);color:var(--ink)}
-        nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;background:var(--surface);padding:6px;border:1px solid var(--line);border-radius:17px;margin-bottom:27px}
+        nav{display:grid;grid-template-columns:repeat(var(--nav-columns,3),minmax(0,1fr));gap:5px;background:var(--surface);padding:6px;border:1px solid var(--line);border-radius:17px;margin-bottom:27px}
         nav button{border:0;background:transparent;border-radius:11px;display:flex;align-items:center;justify-content:center;gap:9px;padding:12px 7px;min-height:50px;cursor:pointer;font-size:14px;font-weight:600;white-space:nowrap;color:var(--muted);transition:background .16s,color .16s}nav button ha-icon{--mdc-icon-size:22px;flex:none}nav button[aria-current=page]{background:color-mix(in srgb,var(--accent) 15%,var(--surface));color:var(--ink);box-shadow:none}nav button[aria-current=page] ha-icon{color:var(--accent)}nav button:hover:not([aria-current=page]){background:var(--soft);color:var(--ink)}
         button:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
         h2{font-size:22px;line-height:1.25;margin:0 0 15px;font-weight:730;letter-spacing:-.35px}.section-title{font-size:17px;margin:24px 0 12px;font-weight:700}
@@ -92,7 +92,7 @@
         @media(prefers-reduced-motion:reduce){*{transition:none!important}}
       </style><section class="shell"><header><div class="brand"><div class="brand-icon" aria-hidden="true"><ha-icon icon="mdi:teddy-bear"></ha-icon></div><div><h1>TeddyCloud <span class="test-label">Beta</span></h1></div></div><label class="select-wrap"><span></span><select id="box"></select></label></header><nav aria-label="Dashboard"></nav><main></main></section>`;
       this.shadowRoot.querySelector('nav').addEventListener('click', e => {
-        const btn = e.target.closest('button[data-tab]'); if(btn){this.tab=btn.dataset.tab;this.update();}
+        const btn = e.target.closest('button[data-tab]'); if(btn&&this.allowedTabs.some(([id])=>id===btn.dataset.tab)){this.tab=btn.dataset.tab;this.update();}
       });
       this.shadowRoot.querySelector('select').addEventListener('change', e => {this.selected=e.target.value;this.update();});
       this.shadowRoot.querySelector('main').addEventListener('click', e => {
@@ -113,6 +113,8 @@
     disconnectedCallback(){clearInterval(this._playerTimer);this._playerTimer=null;this._figureRequest=null;}
     getCardSize(){return 10;}
     static getStubConfig(){return {};}
+    get isAdmin(){return this._hass?.user?.is_admin===true;}
+    get allowedTabs(){return tabs.filter(([id])=>id!=='settings'||this.isAdmin);}
     get german(){return (this._hass?.locale?.language||this._hass?.language||'de').startsWith('de');}
     t(de,en){return this.german?de:en;}
     boxes(){
@@ -251,10 +253,13 @@
     }
     update(){
       if(!this.config||!this._hass)return;
+      const visibleTabs=this.allowedTabs;
+      if(!visibleTabs.some(([id])=>id===this.tab))this.tab='player';
       const boxes=this.boxes(), q=s=>this.shadowRoot.querySelector(s), main=q('main');
       if(!boxes.some(([id])=>id===this.selected))this.selected=boxes[0]?.[0]||'';
-      const nav=q('nav');const navKey=this.german+'|'+this.tab;
-      if(this.navKey!==navKey){nav.innerHTML=tabs.map(([id,de,en,icon])=>`<button data-tab="${id}" ${this.tab===id?'aria-current="page"':''}>${mdi(icon)}<span>${this.t(de,en)}</span></button>`).join('');this.navKey=navKey;}
+      const nav=q('nav');const navKey=this.german+'|'+this.tab+'|'+this.isAdmin;
+      nav.style.setProperty('--nav-columns',String(visibleTabs.length));
+      if(this.navKey!==navKey){nav.innerHTML=visibleTabs.map(([id,de,en,icon])=>`<button data-tab="${id}" ${this.tab===id?'aria-current="page"':''}>${mdi(icon)}<span>${this.t(de,en)}</span></button>`).join('');this.navKey=navKey;}
       q('.select-wrap span').textContent=this.t('Toniebox auswählen','Select Toniebox');q('.select-wrap').hidden=['overview','library'].includes(this.tab);const sel=q('select');sel.disabled=!boxes.length;
       const opts=boxes.map(([id,s])=>`<option value="${esc(id)}">${esc(this.name(id,s))}</option>`).join('')||'<option>—</option>';
       if(sel.innerHTML!==opts)sel.innerHTML=opts;sel.value=this.selected;
@@ -276,7 +281,7 @@
         }else{
           const state=boxes.find(([id])=>id===this.selected)?.[1];const cfg={entity:this.selected,name:this.name(this.selected,state),composition:true};
           if(this.tab==='player')this.playerView(main,this.selected,state);
-          if(this.tab==='settings'){
+          if(this.tab==='settings'&&this.isAdmin){
             const flow=document.createElement('div');flow.className='settings-flow';main.append(flow);const title=document.createElement('h2');title.textContent=this.t('Einstellungen','Settings');flow.append(title);
             const controls=this.section(flow,this.t('Toniebox','Toniebox'),'mdi:tune-variant');
             const light=this.section(flow,this.t('Raumlicht','Room lights'),'mdi:lightbulb-outline');
