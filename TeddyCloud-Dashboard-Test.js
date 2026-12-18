@@ -299,11 +299,11 @@
   const strategyType='teddycloud-dashboard-test';
   const strategyTag='ll-strategy-dashboard-'+strategyType;
   class TeddyCloudDashboardTestStrategy extends HTMLElement {
-    static getCreateSuggestions() {return {title:'TeddyCloud Dashboard TEST',icon:'mdi:teddy-bear'};}
+    static getCreateSuggestions() {return {title:'TeddyCloud',icon:'mdi:teddy-bear'};}
     static async generate(config) {
       const card={type:'custom:'+TAG};
       if(Array.isArray(config?.entities)) card.entities=config.entities;
-      return {title:config?.title||'TeddyCloud Dashboard TEST',views:[{title:'TeddyCloud',path:'start',type:'panel',cards:[card]}]};
+      return {title:config?.title||'TeddyCloud',views:[{title:'TeddyCloud',path:'start',type:'panel',cards:[card]}]};
     }
   }
   if(!customElements.get(strategyTag)) customElements.define(strategyTag,TeddyCloudDashboardTestStrategy);
