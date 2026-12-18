@@ -71,7 +71,7 @@
         .player-art .figure-image[data-placeholder=true]{width:24%;height:24%;right:5%;bottom:7%}
         .player-info{display:grid;align-content:center;gap:12px;min-width:0;padding:5px 0}
         .player-name{color:var(--muted);font-size:14px;font-weight:600;display:flex;align-items:center;gap:8px;overflow-wrap:anywhere;flex-wrap:wrap}
-        .player-name .status{margin-left:auto}
+        
         .player-title{font-size:clamp(25px,3.8cqw,39px);line-height:1.13;font-weight:750;letter-spacing:-.7px;overflow-wrap:anywhere;margin:0}
         .playback-progress{margin-top:12px;padding:17px 0 0;border-top:1px solid var(--line);min-width:0}
         .time-row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:12px 0 13px}
@@ -88,7 +88,7 @@
         .stat-text{min-width:0;display:grid;gap:5px}.stat-label{font-size:12px;color:var(--muted);overflow-wrap:anywhere}.stat-value{font-size:17px;line-height:1.25;font-weight:680;overflow-wrap:anywhere}
         .settings-flow{display:grid;gap:22px;max-width:820px;width:100%;margin-inline:auto}.settings-flow>h2{margin-bottom:0}.settings-flow .section-card{padding:0 0 18px;border-bottom:1px solid var(--line)}.settings-flow .section-card:last-child{border:0}.settings-flow .section-card h3{font-size:18px;color:var(--ink);margin:0 0 7px}.settings-flow .section-card h3 ha-icon{--mdc-icon-size:24px}
         @container(max-width:680px){.player-hero{grid-template-columns:1fr;padding:18px;gap:10px}.player-art{height:clamp(220px,70cqw,330px)}.player-info{gap:9px}.status-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.stat-card{padding:12px;gap:9px;min-height:84px}.stat-icon{width:34px;height:34px;border-radius:10px}.stat-icon ha-icon{--mdc-icon-size:20px}.stat-value{font-size:15px}.stat-label{font-size:11px}}
-        @container(max-width:350px){.stat-card{flex-direction:column;align-items:flex-start;gap:6px;padding:10px}.player-title{font-size:25px}.player-name .status{margin-left:0}}
+        @container(max-width:350px){.stat-card{flex-direction:column;align-items:flex-start;gap:6px;padding:10px}.player-title{font-size:25px}}
         @media(prefers-reduced-motion:reduce){*{transition:none!important}}
       </style><section class="shell"><header><div class="brand"><div class="brand-icon" aria-hidden="true"><ha-icon icon="mdi:teddy-bear"></ha-icon></div><div><h1>TeddyCloud <span class="test-label">Beta</span></h1></div></div><label class="select-wrap"><span></span><select id="box"></select></label></header><nav aria-label="Dashboard"></nav><main></main></section>`;
       this.shadowRoot.querySelector('nav').addEventListener('click', e => {
@@ -179,7 +179,7 @@
     playerView(parent,id,state){
       const hero=document.createElement('section');hero.className='player-hero';hero.style.setProperty('--box-color',color(state.attributes));
       hero.innerHTML=`<div class="player-art"><ha-icon class="box-placeholder" icon="mdi:teddy-bear" aria-hidden="true"></ha-icon><img class="box-image" alt="" src="/teddycloud-homeassistant/boxes/${boxModel(state.attributes)}.png"><img class="figure-image" alt="${this.t('Tonie-Bild','Tonie image')}" hidden></div>
-        <div class="player-info"><div class="player-name"><span class="player-box-name"></span><span class="status"></span></div><h3 class="player-title"></h3>
+        <div class="player-info"><div class="player-name"><span class="player-box-name"></span></div><h3 class="player-title"></h3>
         <div class="playback-progress"><div class="time-row"><div><span class="time-label">${this.t('Wiedergabezeit','Elapsed time')}</span><strong class="time-value elapsed">–:––</strong></div><div><span class="time-label">${this.t('Gesamtdauer','Duration')}</span><strong class="time-value total">–:––</strong></div></div><div class="progress-bar"><div class="progress-fill"></div></div><div class="progress-note"></div></div></div>`;
       parent.append(hero);
       const box=hero.querySelector('.box-image'),fallback=hero.querySelector('.box-placeholder');
@@ -215,7 +215,6 @@
       if(!state||!hero)return;
       const q=sel=>hero.querySelector(sel);
       q('.player-box-name').textContent=this.name(this.selected,state);q('.player-title').textContent=this.track(state);
-      const [kind,label]=this.tileStatus(state);q('.status').dataset.state=kind;q('.status').textContent=label;
       const {duration,elapsed,percent}=this.playbackInfo(state);
       q('.elapsed').textContent=this.fmtTime(elapsed);q('.total').textContent=this.fmtTime(duration);
       q('.progress-fill').style.width=(percent??0)+'%';
